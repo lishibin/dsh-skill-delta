@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+.dsh/
+*.local.yml
+.DS_Store
+*.tgz
+scratch/
+*.log

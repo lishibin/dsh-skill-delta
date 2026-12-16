@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.tgz binary
+client.js linguist-generated=true
+demo.html linguist-generated=true
+results/*.json linguist-generated=true

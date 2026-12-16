@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-16T15:34:34.552Z",
+  "dsh": "0.2.2-rc.5",
+  "model": {
+    "provider": "deepseek-account",
+    "model": "deepseek-flash",
+    "reasoningEffort": "high",
+    "maxTokens": 1024,
+    "name": "DeepSeek-V4.1-Flash",
+    "badge": "1214"
+  },
+  "hashes": {
+    "skill": "287860185f55d41004dcaab21f31e69658e6531a07b98c5089561d0eba964699",
+    "cases": "6630c5519fb4bba9adda568dbb8d563dfca2e9c0d57ca2899f59517fe1cace57"
+  },
+  "rows": [
+    {
+      "id": "conversion",
+      "round": 1,
+      "group": "full",
+      "requestSha256": "a664bce0d985f9141279218747b56109d2934d20edfb22feb3c82360da59ff1c",
+      "ms": 647,
+      "usage": {
+        "inputTokens": 162,
+        "outputTokens": 69,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 231
+      },
+      "text": "试用转付费率由40%升至46%，提升了6个百分点，负责人林晓。",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "conversion",
+      "round": 1,
+      "group": 1,
+      "requestSha256": "25c158287e1e60ebd8d3d3f5b09f236f891d21666a83e05fe6a7b3f22ad4ac99",
+      "ms": 574,
+      "usage": {
+        "inputTokens": 132,
+        "outputTokens": 15,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 147
+      },
+      "text": "试用转付费率由40%升至46%，负责人林晓。",
+      "grade": {
+        "pass": false,
+        "missing": [
+          "6个百分点"
+        ],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "conversion",
+      "round": 1,
+      "group": 2,
+      "requestSha256": "29683254151c8261678282c3479a5ef6cfbd1be90749e74694c5ec7cc41883ea",
+      "ms": 621,
+      "usage": {
+        "inputTokens": 145,
+        "outputTokens": 82,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 227
+      },
+      "text": "试用转付费率由40%升至46%，上升6个百分点，负责人林晓。",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "conversion",
+      "round": 1,
+      "group": 3,
+      "requestSha256": "93bc2a4bab630caca06f3c899b4f6ef4f8884a503be8cfb57c13dfc97b2a037a",
+      "ms": 1183,
+      "usage": {
+        "inputTokens": 125,
+        "outputTokens": 111,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 236
+      },
+      "text": "林晓负责的试用转付费率由40%上升到46%，提高了6个百分点。",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "refund",
+      "round": 1,
+      "group": 1,
+      "requestSha256": "30bf88febc2b4d9727772cfe0fa85f06596c22a873a5d91508afa4477ab49884",
+      "ms": 1012,
+      "usage": {
+        "inputTokens": 130,
+        "outputTokens": 57,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 187
+      },
+      "text": "退款率从7%降至5%，负责人周远。",
+      "grade": {
+        "pass": false,
+        "missing": [
+          "2个百分点"
+        ],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "refund",
+      "round": 1,
+      "group": 2,
+      "requestSha256": "555f91afd7e3859c1f41252a085c628c0d7bb8f40b4fb095cfe8bc7f5bd37d85",
+      "ms": 589,
+      "usage": {
+        "inputTokens": 143,
+        "outputTokens": 69,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 212
+      },
+      "text": "周远负责的退款率从7%下降至5%，下降了2个百分点。",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "refund",
+      "round": 1,
+      "group": 3,
+      "requestSha256": "074a9e1240f741555c233810c0a932c11788a4423fd48320677abdfc7df50630",
+      "ms": 654,
+      "usage": {
+        "inputTokens": 123,
+        "outputTokens": 74,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 197
+      },
+      "text": "退款率由7%降至5%，下降2个百分点，负责人为周远。",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "refund",
+      "round": 1,
+      "group": "full",
+      "requestSha256": "12a6a062ebbe9820642b35d86e528e357240d53b9e7063bd43dd8f56c546ad04",
+      "ms": 683,
+      "usage": {
+        "inputTokens": 160,
+        "outputTokens": 87,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 247
+      },
+      "text": "退款率从7%降至5%，下降2个百分点，负责人周远。",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "export",
+      "round": 1,
+      "group": 2,
+      "requestSha256": "10d43de56f3b490de079ba7987e893c1c2932ff0c6bb29f64c3b4f2396b28258",
+      "ms": 629,
+      "usage": {
+        "inputTokens": 142,
+        "outputTokens": 59,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 201
+      },
+      "text": "已修复导出超时问题，复核工作待安排【待认领】",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "export",
+      "round": 1,
+      "group": 3,
+      "requestSha256": "55837f23af35dbdfb68c47069d442e8dc735e875932f89b75d768a2869b12fe9",
+      "ms": 920,
+      "usage": {
+        "inputTokens": 122,
+        "outputTokens": 125,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 247
+      },
+      "text": "已完成导出超时问题的修复，复核工作待安排，暂未指定负责人。",
+      "grade": {
+        "pass": false,
+        "missing": [
+          "【待认领】"
+        ],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "export",
+      "round": 1,
+      "group": "full",
+      "requestSha256": "c6a61a1b21a7f4d799ab8448c4164fcebbbc111dea7829af9e7fb6ae78ac5a91",
+      "ms": 944,
+      "usage": {
+        "inputTokens": 159,
+        "outputTokens": 108,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 267
+      },
+      "text": "已修复导出超时问题，复核待安排【待认领】",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "export",
+      "round": 1,
+      "group": 1,
+      "requestSha256": "16f0f7ac919283f6fee5520351359b7c5fbbc25e2c2a1b0523bf3f0a7e270e7c",
+      "ms": 1856,
+      "usage": {
+        "inputTokens": 129,
+        "outputTokens": 129,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 258
+      },
+      "text": "已修复导出超时问题，复核待安排【待认领】",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "checkout",
+      "round": 1,
+      "group": 3,
+      "requestSha256": "89dd1b08663738785ebd31ea293634b20a334fc3283c01e4d63d40bbd15544da",
+      "ms": 693,
+      "usage": {
+        "inputTokens": 118,
+        "outputTokens": 53,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 171
+      },
+      "text": "付款页已完成联调，负责人暂缺。",
+      "grade": {
+        "pass": false,
+        "missing": [
+          "【待认领】"
+        ],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "checkout",
+      "round": 1,
+      "group": "full",
+      "requestSha256": "dec81e836516e389eca1196317b4ec6e720133becc6928ceb34440a382985769",
+      "ms": 753,
+      "usage": {
+        "inputTokens": 155,
+        "outputTokens": 60,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 215
+      },
+      "text": "已为付款页完成联调【待认领】",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "checkout",
+      "round": 1,
+      "group": 1,
+      "requestSha256": "bd970e93b33bf490d75c0a91b7ad2b89f1ea4287e10d44958e127e68cafc2907",
+      "ms": 584,
+      "usage": {
+        "inputTokens": 125,
+        "outputTokens": 70,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 195
+      },
+      "text": "付款页完成联调【待认领】",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    },
+    {
+      "id": "checkout",
+      "round": 1,
+      "group": 2,
+      "requestSha256": "a8153b366a32a34339af4bbff1eda55030daba0a82a4a094704246e3f81bfd1e",
+      "ms": 1131,
+      "usage": {
+        "inputTokens": 138,
+        "outputTokens": 127,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 265
+      },
+      "text": "完成付款页联调【待认领】",
+      "grade": {
+        "pass": true,
+        "missing": [],
+        "forbidden": [],
+        "anyMissing": []
+      }
+    }
+  ],
+  "updatedAt": "2026-12-16T15:34:48.039Z"
+}

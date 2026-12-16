@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Skill Delta · 对照实验</title>
+    <style>
+      h1 {
+        text-wrap: balance;
+      }
+      :root {
+        color-scheme: light;
+        --ink: #192a35;
+        --muted: #516474;
+        --line: #d4dfe3;
+        --paper: white;
+        --accent: #006d5c;
+        --good: #05604a;
+        --bad: #a33821;
+        --warm: #fff1e9;
+        --pale: #e5f5ee;
+        --faint: #f4f7f8;
+        --focus: #005cbb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: #f6f8f9;
+        overflow-wrap: anywhere;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      label[for],
+      input[type='checkbox'],
+      summary {
+        cursor: pointer;
+      }
+      button {
+        border: 1px solid #bccbd1;
+        border-radius: 7px;
+        background: white;
+        padding: 9px 15px;
+        font-weight: 560;
+        line-height: 1.4;
+      }
+      button:hover {
+        background: #eff5f5;
+        border-color: #73948f;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+      button.primary:hover {
+        background: #004f46;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 4px;
+      }
+      code,
+      .digits,
+      .id,
+      .mono {
+        font-family: ui-monospace, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .shell {
+        max-width: 1140px;
+        padding: 0 32px;
+        margin: auto;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      header .shell,
+      .brand,
+      .nav,
+      .spread,
+      .actions,
+      .topline,
+      .status,
+      .choice {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      header .shell,
+      .spread {
+        justify-content: space-between;
+      }
+      header .shell {
+        min-height: 70px;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 720;
+        letter-spacing: -0.55px;
+        gap: 10px;
+      }
+      .mark {
+        width: 32px;
+        height: 32px;
+        background: var(--accent);
+        border-radius: 8px;
+        color: white;
+        display: grid;
+        place-items: center;
+        font: 700 23px/1 system-ui;
+      }
+      .meta,
+      .hint,
+      small,
+      footer,
+      .tip {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .meta {
+        border-left: 1px solid var(--line);
+        padding-left: 14px;
+      }
+      .nav {
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .nav button {
+        border: none;
+        line-height: 1.55;
+        padding: 10px 16px;
+        color: var(--muted);
+      }
+      .nav button[aria-pressed='true'] {
+        color: var(--good);
+        background: var(--pale);
+      }
+      .intro {
+        padding: 34px 0 24px;
+      }
+      h1 {
+        font-size: clamp(27px, 3.4vw, 38px);
+        line-height: 1.32;
+        letter-spacing: -0.7px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.45;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .intro p {
+        margin-top: 9px;
+        color: var(--muted);
+      }
+      h2 + .hint,
+      h3 + .hint {
+        margin-top: 4px;
+      }
+      .mini {
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 670;
+        margin-bottom: 8px;
+      }
+      .sheet {
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: white;
+        overflow: hidden;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(245px, 31%) minmax(0, 1fr);
+      }
+      .left {
+        border-right: 1px solid var(--line);
+        background: #fbfcfc;
+      }
+      .pad {
+        padding: 23px 24px;
+      }
+      .pad-wide {
+        padding: 24px 28px;
+      }
+      .col-title {
+        padding: 20px 22px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .topline {
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .section {
+        display: block;
+        text-align: left;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        padding: 18px 22px;
+        background: transparent;
+        font-weight: 500;
+      }
+      .section[aria-pressed='true'] {
+        background: #e8f4ef;
+        box-shadow: inset 4px 0 0 var(--accent);
+      }
+      .section .id {
+        color: var(--muted);
+        font-size: 14px;
+        margin-right: 9px;
+      }
+      .section small {
+        display: block;
+        margin-top: 7px;
+        line-height: 1.55;
+      }
+      .section b {
+        font-weight: 630;
+      }
+      .delta {
+        font-size: 14px;
+        font-weight: 610;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .neg {
+        color: var(--bad);
+      }
+      .pos {
+        color: var(--good);
+      }
+      .label {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        background: #edf2f5;
+        white-space: nowrap;
+        font-weight: 580;
+      }
+      .label.neg {
+        background: var(--warm);
+      }
+      .label.pos {
+        background: var(--pale);
+      }
+      .status {
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .quote {
+        margin: 15px 0 19px;
+        border-left: 3px solid #a9bec5;
+        background: var(--faint);
+        padding: 10px 13px;
+        font-size: 15px;
+        color: #374e5c;
+        white-space: pre-wrap;
+      }
+      .score {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px 22px;
+        align-items: center;
+      }
+      .rate {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .rate > span {
+        width: 68px;
+        white-space: nowrap;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .rate .digits {
+        margin-left: auto;
+        text-align: right;
+        min-width: 45px;
+        color: var(--ink);
+        font-weight: 650;
+        font-size: 16px;
+      }
+      .bar {
+        flex: 1;
+        display: flex;
+        gap: 6px;
+      }
+      .bar i {
+        height: 12px;
+        flex: 1;
+        border-radius: 2px;
+        background: #e4ebed;
+      }
+      .bar i.fill {
+        background: #69838f;
+      }
+      .bar i.up {
+        background: var(--accent);
+      }
+      .bar i.down {
+        background: #c95233;
+      }
+      .change {
+        font-size: 16px;
+        font-weight: 680;
+        grid-row: 1/3;
+        grid-column: 2;
+        min-width: 4.8em;
+        text-align: right;
+      }
+      .callout {
+        margin: 17px 0 22px;
+        font-size: 15px;
+      }
+      .cases {
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+      }
+      .casepick {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 13px 0 16px;
+      }
+      .casepick button {
+        padding: 9px 11px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+      .casepick button[aria-pressed='true'] {
+        border-color: var(--accent);
+        color: var(--good);
+        box-shadow: inset 0 0 0 1px var(--accent);
+        background: #f1faf6;
+        font-weight: 640;
+      }
+      .response {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 13px 0 10px;
+      }
+      .response article {
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 12px 14px;
+      }
+      .response article.fail {
+        background: #fff8f4;
+        border-color: #e4b7a4;
+      }
+      .response p {
+        margin-top: 8px;
+        font-size: 15px;
+      }
+      .rowname {
+        font-size: 14px;
+        font-weight: 610;
+      }
+      #inp {
+        font-size: 15px;
+      }
+      .linkbtn {
+        border: 0;
+        padding: 8px 0;
+        color: var(--good);
+        background: transparent;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        margin-top: 8px;
+      }
+      .left .hint {
+        line-height: 1.7;
+      }
+      footer {
+        padding: 24px 0 34px;
+        line-height: 1.9;
+      }
+      footer a {
+        display: inline-block;
+        margin-right: 13px;
+      }
+      .plangrid {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+      }
+      .actions {
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .actions button {
+        font-size: 14px;
+      }
+      .hstack {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      hr {
+        height: 1px;
+        background: var(--line);
+        border: 0;
+        margin: 20px 0;
+      }
+      .choice {
+        min-height: 49px;
+        gap: 10px;
+        padding: 9px 0;
+      }
+      .choice input {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+        accent-color: var(--accent);
+        margin: 0;
+      }
+      .choice small {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .choice:has(input:disabled) {
+        color: var(--muted);
+      }
+      #sections > .choice {
+        border-bottom: 1px solid #e4eaed;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 14px 0;
+      }
+      select {
+        padding: 8px 14px;
+        min-width: 96px;
+        background: white;
+        border: 1px solid #b8cace;
+        border-radius: 7px;
+      }
+      #cost {
+        font-size: 39px;
+        letter-spacing: -1px;
+        font-weight: 640;
+        line-height: 1.2;
+        color: var(--good);
+      }
+      .budget {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border-radius: 7px;
+        background: var(--pale);
+      }
+      .budget p {
+        margin: 7px 0 0;
+      }
+      #save {
+        width: 100%;
+        margin: 18px 0 10px;
+        min-height: 45px;
+      }
+      #message {
+        color: var(--bad);
+        margin-top: 12px;
+      }
+      #filename {
+        margin: 16px 0 3px;
+        font-size: 16px;
+        font-weight: 620;
+      }
+      #sections {
+        margin: 12px 0;
+      }
+      ul {
+        margin: 8px 0;
+        padding-left: 22px;
+      }
+      summary {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      #plan details {
+        margin-top: 18px;
+      }
+      .left h2 {
+        font-size: 18px;
+      }
+      @media (max-width: 850px) {
+        .shell {
+          padding: 0 20px;
+        }
+        .meta {
+          display: none;
+        }
+        .pad,
+        .pad-wide,
+        .col-title,
+        .section {
+          padding: 18px;
+        }
+        .score {
+          column-gap: 12px;
+        }
+        .layout {
+          grid-template-columns: 240px minmax(0, 1fr);
+        }
+        .change {
+          font-size: 14px;
+        }
+        .casepick button {
+          flex-grow: 1;
+        }
+        .response {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 700px) {
+        header .shell {
+          min-height: 63px;
+        }
+        .shell {
+          padding: 0 14px;
+        }
+        .brand {
+          font-size: 18px;
+          gap: 7px;
+        }
+        .mark {
+          width: 25px;
+          height: 25px;
+          font-size: 18px;
+          border-radius: 5px;
+        }
+        .nav {
+          gap: 0;
+        }
+        .nav button {
+          font-size: 14px;
+          padding: 10px 8px;
+        }
+        .layout,
+        .plangrid {
+          grid-template-columns: 1fr;
+        }
+        .left {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .layout .left > .pad {
+          display: none;
+        }
+        .section small {
+          display: none;
+        }
+        .section {
+          padding: 13px 16px;
+        }
+        .col-title {
+          padding: 15px 16px;
+        }
+        .intro {
+          padding: 23px 0 18px;
+        }
+        .intro p {
+          font-size: 15px;
+        }
+        .section[aria-pressed='true'] {
+          box-shadow: inset 3px 0 0 var(--accent);
+        }
+        .pad-wide,
+        .pad {
+          padding: 17px 16px;
+        }
+        .score {
+          column-gap: 7px;
+        }
+        .rate {
+          gap: 7px;
+        }
+        .bar {
+          gap: 4px;
+        }
+        .rate .digits {
+          font-size: 14px;
+          min-width: 35px;
+        }
+        .rate > span {
+          width: 58px;
+        }
+        .status h2 {
+          font-size: 18px;
+        }
+        .change {
+          min-width: auto;
+          font-size: 14px;
+        }
+        .hstack {
+          gap: 4px;
+        }
+        .casepick {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .casepick button {
+          padding: 9px 6px;
+        }
+        .response {
+          gap: 9px;
+        }
+        .plangrid .spread {
+          display: block;
+        }
+        .actions {
+          margin: 13px 0;
+        }
+        #inp {
+          line-height: 1.7;
+        }
+        .brand span:last-child {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 365px) {
+        header .shell {
+          align-items: flex-start;
+          flex-direction: column;
+          padding-top: 10px;
+          padding-bottom: 8px;
+          gap: 5px;
+        }
+        .nav {
+          width: 100%;
+        }
+        .nav button {
+          flex: 1;
+        }
+        .score {
+          display: block;
+        }
+        .rate {
+          margin-bottom: 8px;
+        }
+        .change {
+          text-align: left;
+        }
+        .status {
+          flex-wrap: wrap;
+        }
+        .section {
+          font-size: 15px;
+        }
+      }
+      .bar i.down {
+        background: #c6512c;
+      }
+      .usage {
+        display: block;
+        font:
+          13px/1.6 ui-monospace,
+          monospace;
+        margin-top: 10px;
+      }
+      .response small.neg {
+        display: block;
+        margin-top: 6px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        padding: 16px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--ink);
+      }
+      #example footer strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      #example footer details {
+        margin-top: 5px;
+      }
+      #rule {
+        line-height: 1.7;
+      }
+      @media (max-width: 550px) {
+        .response {
+          grid-template-columns: 1fr;
+        }
+        .status {
+          flex-wrap: wrap;
+        }
+        .intro .mini {
+          font-size: 13px;
+        }
+        .bar i {
+          height: 10px;
+        }
+        .sheet .status h2 {
+          font-size: 17px;
+        }
+        #detailTitle {
+          line-height: 1.6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <div class="hstack">
+          <div class="brand">
+            <span class="mark" aria-hidden="true">Δ</span><span>Skill Delta</span>
+          </div>
+          <span class="meta">非官方 DSH 插件</span>
+        </div>
+        <nav class="nav" aria-label="切换视图">
+          <button id="exampleBtn" aria-pressed="true" aria-controls="example">实测对照</button
+          ><button id="planBtn" aria-pressed="false" aria-controls="plan">实验计划</button>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <section id="example">
+        <div class="intro">
+          <div class="mini">DeepSeek-V4.1-Flash High　/　1214　·　2026.12.16</div>
+          <h1>少一段指令，周报还准确吗？</h1>
+          <p>
+            离线回放 · 4 条合成记录，每个版本各跑一遍。选择段落，查看同一条记录在两个版本下的真实回答。
+          </p>
+        </div>
+        <div class="sheet layout">
+          <aside class="left">
+            <div class="col-title">
+              <h2>weekly-update</h2>
+              <div class="hint mono">SKILL.md · 3 个候选段落</div>
+            </div>
+            <div id="choices" role="group" aria-label="选择暂时移除的段落"></div>
+            <div class="pad">
+              <p class="hint">
+                每格对应一条用例，橙色表示未通过预设检查。相同的总分可能掩盖不同用例上的得失。
+              </p>
+              <button class="linkbtn" id="goto">给自己的 Skill 做计划 →</button>
+            </div>
+          </aside>
+          <div class="pad-wide" aria-live="polite">
+            <div class="status">
+              <h2 id="detailTitle"></h2>
+              <span class="label" id="tag"></span>
+            </div>
+            <p id="removed" class="quote"></p>
+            <div class="score" id="score"></div>
+            <p class="callout" id="explain"></p>
+            <div class="cases">
+              <h3>逐条核对输出</h3>
+              <div class="casepick" id="samples" role="group" aria-label="选择一条测试用例"></div>
+              <p id="inp"></p>
+              <div class="response" id="answers"></div>
+              <p class="hint" id="rule"></p>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <strong id="usageLine"></strong> 页面只回放已保存的结果，不调用模型。<br />模型通过 DSH 的
+          llm.stream
+          接收技能正文与单条输入。每组只测一次，评分只检查指定文字、数字和方向词，无法评估整体文风。
+          <details>
+            <summary>查看参与实验的 SKILL.md</summary>
+            <pre id="source"></pre>
+          </details>
+          <button id="record" class="linkbtn">导出 16 条实测记录</button>　
+          <a href="https://huggingface.co/papers/2612.15898" target="_blank" rel="noopener noreferrer"
+            >研究灵感</a
+          >
+          <a
+            href="https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/docs/subsystems/skills.zh.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >DSH 技能注册表</a
+          >
+        </footer>
+      </section>
+      <section id="plan" hidden>
+        <div class="intro">
+          <div class="mini">本机预览　/　不会发送给模型</div>
+          <h1>先算清楚要跑多少次</h1>
+          <p>选择一份本地 SKILL.md，按二级标题拆分。这里仅生成计划，不上传文件，也不改写原文。</p>
+        </div>
+        <div class="sheet plangrid">
+          <div class="left pad-wide">
+            <div class="spread">
+              <h2>选择待测段落</h2>
+              <div class="actions">
+                <input
+                  id="file"
+                  hidden
+                  type="file"
+                  accept=".md,.markdown,text/markdown,text/plain"
+                /><button id="open">打开 SKILL.md</button><button id="reset">恢复样例</button>
+              </div>
+            </div>
+            <p id="message" role="alert" hidden></p>
+            <p id="filename"></p>
+            <p class="hint" id="fileHint"></p>
+            <div id="sections"></div>
+            <p class="hint">
+              仅选择可单独移除的说明、格式或示例。权限、隐私、安全、动作确认与必要前置条件必须保留。自动筛查可能漏掉约束，请人工复核。
+            </p>
+            <details>
+              <summary>本地解析范围</summary>
+              <p class="hint">
+                按行首的 Markdown 二级标题拆分，保留元数据、导言和围栏代码块。最多读入 512 KiB 的 UTF-8
+                文本和 100 个二级标题。标题归组只做规划，脚本、外部资源和工具不会执行。
+              </p>
+            </details>
+          </div>
+          <div class="pad-wide">
+            <h2>测量预算</h2>
+            <label class="field">用例数<select id="count"></select></label>
+            <label class="field">每个版本重复次数<select id="repeat"></select></label>
+            <label class="choice"><input type="checkbox" id="none" />加测无 Skill 的对照组</label>
+            <p id="baselineHint" class="hint" hidden>检测到受保护的约束，已关闭无技能组。</p>
+            <div class="budget" aria-live="polite">
+              <span id="cost"></span> 次计划请求
+              <p id="formula"></p>
+              <p class="hint" id="variant"></p>
+            </div>
+            <p class="hint" id="warning" style="margin-top: 13px"></p>
+            <button class="primary" id="save">导出实验计划 .json</button>
+            <p class="hint">
+              仅导出文件内容指纹、段落序号和预算设置。文件名、标题、正文、模型密钥都不会写进计划。
+            </p>
+          </div>
+        </div>
+        <footer>
+          将 SKILL.md 与 cases.json 放在同一目录，通过插件配置指定测试目录和计划文件。<a
+            href="https://github.com/lishibin/dsh-skill-delta#your-skill"
+            target="_blank"
+            rel="noopener noreferrer"
+            >查看接入方法</a
+          >
+        </footer>
+      </section>
+    </main>
+    <script>
+      /* DELTA_SCRIPT */
+    </script>
+  </body>
+</html>

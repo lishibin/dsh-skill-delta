@@ -1,0 +1,67 @@
+{
+  "name": "dsh-skill-delta",
+  "version": "0.1.0",
+  "description": "Test individual SKILL.md sections in DeepSeek Harness with paired prompts, explicit request budgets, and local checks.",
+  "license": "MIT",
+  "author": "lishibin",
+  "homepage": "https://github.com/lishibin/dsh-skill-delta#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lishibin/dsh-skill-delta.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lishibin/dsh-skill-delta/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-skills",
+    "evaluation",
+    "ablation"
+  ],
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "src",
+    "cli.mjs",
+    "example",
+    "cordis.patch.yml",
+    "icon.svg",
+    "results/flash-1214.json",
+    "demo.html",
+    "README.en.md",
+    "client.js"
+  ],
+  "engines": {
+    "node": ">=22.0.0",
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "plan": "node cli.mjs plan",
+    "verify": "node cli.mjs verify",
+    "demo:build": "node scripts/build-demo.mjs",
+    "demo:check": "node scripts/build-demo.mjs --check"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  }
+}

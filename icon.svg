@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Skill Delta">
+  <rect width="96" height="96" rx="23" fill="#006d5c"/>
+  <path d="M48 18 78 73H18Z" stroke="#fff" stroke-width="9" fill="none" stroke-linejoin="round"/>
+  <path d="M40 57H56" stroke="#a7f3d0" stroke-linecap="round" stroke-width="7"/>
+</svg>
