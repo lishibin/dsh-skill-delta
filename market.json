@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Skill Delta · Community plugin",
+    "zh": "Skill Delta · 非官方插件"
+  },
+  "plugins": [
+    {
+      "name": "dsh-skill-delta",
+      "title": "Skill Delta",
+      "description": {
+        "en": "Compare SKILL.md sections on the same cases. Replay a saved run locally or review a budget before model calls.",
+        "zh": "用同一批用例逐段比较 SKILL.md。可离线回放实测，也可核对预算后运行自己的用例。"
+      },
+      "author": "lishibin",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDk2IDk2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNraWxsIERlbHRhIj4KICA8cmVjdCB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyMyIgZmlsbD0iIzAwNmQ1YyIvPgogIDxwYXRoIGQ9Ik00OCAxOCA3OCA3M0gxOFoiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDU3SDU2IiBzdHJva2U9IiNhN2YzZDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI3Ii8+Cjwvc3ZnPg==",
+      "homepage": "https://github.com/lishibin/dsh-skill-delta",
+      "repository": {
+        "url": "https://github.com/lishibin/dsh-skill-delta"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797440032,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lishibin/dsh-skill-delta",
+            "commit": "e7de67c731f44db6167fbfe1e925b9917f8ed224"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
