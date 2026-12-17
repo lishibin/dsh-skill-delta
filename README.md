@@ -2,11 +2,13 @@
 
 **删掉 SKILL.md 里的某一段，哪些用例会变差？** Skill Delta 是一个非官方的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件，供技能作者在改写、精简或更换模型时做对照实验。
 
-[English](README.en.md) · [下载离线报告](https://github.com/lishibin/dsh-skill-delta/releases/download/v0.1.0/demo.html) · [实测数据](results/flash-1214.json) · [MIT](LICENSE)
+**[打开交互演示](https://lishibin.github.io/dsh-skill-delta/)** · [English](README.en.md) · [下载离线报告](https://github.com/lishibin/dsh-skill-delta/releases/download/v0.1.0/demo.html) · [实测数据](results/flash-1214.json) · [MIT](LICENSE)
 
-![在 DSH Web 侧栏中逐项对照周报技能输出](docs/panel.png)
+从 40% 到 46%，模型会主动写出“提升了 6 个百分点”吗？在这次周报实测中，移除「指标口径」后，模型保留了两个百分比，漏掉了差值。[看两版原文](https://lishibin.github.io/dsh-skill-delta/#s1-conversion)，也可以切换到[丢失的【待认领】标记](https://lishibin.github.io/dsh-skill-delta/#s3-checkout)或[没测到的语气](https://lishibin.github.io/dsh-skill-delta/#s2-checkout)。网页回放 16 条已保存的回答，无需安装或调用模型。
 
-同一批工作记录，完整版要求计算差值，模型写了“由 40% 升至 46%，提升了 6 个百分点”。只移除“指标口径”一段，起止值仍在，差值却消失了。插件会把两条原文放在一起，指出具体漏掉了什么。
+[![30 秒演示，切换三段周报指令并对照原文](docs/walkthrough.gif)](https://lishibin.github.io/dsh-skill-delta/)
+
+**正在维护自己的 Skill？** [下载两次请求的起步包](https://lishibin.github.io/dsh-skill-delta/starter.zip)，按[配置说明](#your-skill)接入。欢迎[反馈一个脱敏用例或使用困难](https://github.com/lishibin/dsh-skill-delta/issues/new?template=trial.yml)。
 
 ## 安装
 
@@ -28,6 +30,8 @@ https://raw.githubusercontent.com/lishibin/dsh-skill-delta/main/market.json
 
 ## 先体验，不用模型额度
 
+![在 DSH Web 侧栏中逐项对照周报技能输出](docs/panel.png)
+
 - 点击侧栏的 **Skill Delta**，在「实测对照」切换段落和用例。侧栏未固定时从「更多」进入。「实验计划」可以读取本地 Markdown、选择段落、估算请求数并导出计划。页面使用内置实测数据，不读取对话。
 - 或在已有工作区的会话中键入 `/`，从菜单选择 `skill-delta`，再输入 `sample` 并发送。命令被识别后会作为独立的指令标记显示。如遇到空白工作区，请先选择一个工作区。
 - 只有带确认编号的 `run` 会请求模型。侧栏显示的是内置周报样例，自定义实验结果由命令返回。
@@ -46,7 +50,7 @@ https://raw.githubusercontent.com/lishibin/dsh-skill-delta/main/market.json
 <a id="your-skill"></a>
 ## 测自己的 Skill
 
-1. 在你控制的本地目录放入一份纯文本 `SKILL.md` 和一份 `cases.json`。可从 [example](example) 复制一份。先使用允许发送给所选模型的脱敏数据。
+1. 解压[起步包](https://lishibin.github.io/dsh-skill-delta/starter.zip)即可得到下方最小实验的 `SKILL.md` 和 `cases.json`。请使用同时包含这两个文件的目录。也可以复制 [example](example) 复现完整的 16 次请求实验。只使用允许发给所选模型的脱敏数据。
 2. 按下方格式设置模型、检查规则和段落序号。段落按二级标题从 1 编号。选择语义独立、移除后仍可安全执行的段落。
 3. 在已安装插件的 profile 的 `cordis.patch.yml` 中合并以下配置项。也可以把以下几行单独保存成 `skill-delta.local.yml`，使用 `dsh --profile web --patch ./skill-delta.local.yml` 临时启动。请替换成你的绝对路径。
 
