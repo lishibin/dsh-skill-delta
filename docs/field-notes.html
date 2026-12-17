@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>删掉一段 SKILL.md，4 条用例全过了，能放心删吗？ · Skill Delta</title>
+    <meta
+      name="description"
+      content="用 4 条合成周报和 16 次 DeepSeek 请求做了一次逐段对照。两个漏掉的数字、一个固定标记，还有一次意料之外的满分。"
+    />
+    <meta property="og:title" content="删掉一段 SKILL.md，4 条用例全过了，能放心删吗？" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="从 40% 到 46%，两版回答都保留了数字，只有一版算出了差值。用周报 Skill 做一次逐段对照。"
+    />
+    <meta property="og:image" content="https://lishibin.github.io/dsh-skill-delta/share.png" />
+    <meta property="og:url" content="https://lishibin.github.io/dsh-skill-delta/field-notes.html" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="notes.css" />
+    <link rel="icon" href="icon.png" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img src="icon.png" alt="" width="32" height="32" />Skill Delta</div>
+        <span class="byline">非官方 DSH 插件</span>
+        <nav>
+          <a href="https://github.com/lishibin/dsh-skill-delta">GitHub</a
+          ><a class="primary" href="./">看实测对照</a>
+        </nav>
+      </div>
+    </header>
+    <main class="notes">
+      <p class="date"><time datetime="2026-12-17">2026 年 12 月 17 日</time> · lishibin · 实验记录</p>
+      <h1>删掉一段 SKILL.md，4 条用例全过了，能放心删吗？</h1>
+      <p>这份周报 Skill 有三段规则，分别管指标、标签和语气。其中语气要求只有一句话。</p>
+      <blockquote>措辞应简明自然，避免冗长的铺垫。</blockquote>
+      <p>
+        暂时去掉这句话，4
+        条用例照样全过。看起来它最适合精简。可把评分规则摊开看，里面连一条检查语气的都没有。
+      </p>
+      <p>这个满分暴露了测试的盲点。下面两组回答更能说明，该怎么给一段指令写测试。</p>
+      <h2>差值去哪了？</h2>
+      <p>
+        给模型的记录很短。试用转付费率从 40% 升至
+        46%，负责人林晓。周报要求把前后差值换算成百分点。保留其他要求，只移除这一段，得到两条回答。
+      </p>
+      <dl>
+        <dt>完整版本</dt>
+        <dd>试用转付费率由40%升至46%，提升了<mark>6个百分点</mark>，负责人林晓。</dd>
+        <dt>移除「指标口径」</dt>
+        <dd>试用转付费率由40%升至46%，负责人林晓。</dd>
+      </dl>
+      <p>
+        只检查“40%”和“46%”，两版都会通过。这里最值得检查的是输入里没有、周报却必须补上的那几个字。把“6个百分点”加进检查项，再换一条下降的记录，就能同时检查模型是否弄反方向。
+      </p>
+      <p class="links">
+        <a href="./#s1-conversion">对照转付费率</a><a href="./#s1-refund">再看下降的退款率</a>
+      </p>
+      <h2>两句话都读得懂，筛选结果却不一样</h2>
+      <p>换成另一条输入。付款页已完成联调，负责人暂缺。规则要求在缺少负责人时写上【待认领】。</p>
+      <dl>
+        <dt>完整版本</dt>
+        <dd>已为付款页完成联调<mark>【待认领】</mark></dd>
+        <dt>移除「待认领标记」</dt>
+        <dd>付款页已完成联调，负责人暂缺。</dd>
+      </dl>
+      <p>
+        如果周报只是给同事读，第二句也说清了情况。如果要按【待认领】筛出没分派的任务，第二句就会漏掉。要不要坚持查这个标记，取决于谁在读这份输出，以及后面用它做什么。
+      </p>
+      <p class="links">
+        <a href="./#s3-checkout">对照付款页记录</a><a href="./#s3-export">查看另一条缺负责人的记录</a>
+      </p>
+      <h2>为什么 4/4 也可能漏测？</h2>
+      <p>
+        这次用
+        <a href="https://github.com/lishibin/dsh-skill-delta/blob/v0.1.0/example/SKILL.md"
+          >同一份 Skill</a
+        >
+        和
+        <a href="https://github.com/lishibin/dsh-skill-delta/blob/v0.1.0/example/cases.json"
+          >4 条合成记录</a
+        >，每条各发四次独立请求。保留完整版本作为对照，另外三个版本各去掉一个二级标题下的内容。每组只跑一轮。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">版本</th>
+            <th scope="col">通过数</th>
+            <th scope="col">要复查的地方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">完整版本</th>
+            <td>4/4</td>
+            <td>作为对照</td>
+          </tr>
+          <tr>
+            <th scope="row">去掉指标口径</th>
+            <td>2/4</td>
+            <td>两个差值</td>
+          </tr>
+          <tr>
+            <th scope="row">去掉待认领标记</th>
+            <td>2/4</td>
+            <td>两处固定标记</td>
+          </tr>
+          <tr>
+            <th scope="row">去掉行文语气</th>
+            <td>4/4</td>
+            <td><a href="./#s2-checkout">没有语气检查</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        如果希望周报直奔主题，可以先找一句确实不想看到的开场白，比如“以下是本周工作总结”，把它列为禁用短语。这能测出某一种铺垫。要评价整句是否自然，还需要人看原文，两版打乱顺序再读更合适。
+      </p>
+      <p class="source-note">
+        2026 年 12 月 16 日，DeepSeek-V4.1-Flash High（1214）通过 DSH 完成 16 次请求，共用 3,503
+        tokens。单轮结果可能受采样波动和段落间依赖影响。<a
+          href="https://github.com/lishibin/dsh-skill-delta/blob/v0.1.0/results/flash-1214.json"
+          >查看全部记录</a
+        >
+      </p>
+      <h2>复测自己的第一条规则</h2>
+      <p>
+        挑一条你在意、能独立移除的格式要求。先写一条输入，再写出回答里必须出现的文字。保留权限、隐私和动作确认等约束。
+      </p>
+      <ol>
+        <li>
+          <a href="./#install">安装 Skill Delta</a>，下载<a
+            href="starter.zip"
+            download="skill-delta-starter.zip"
+            >两次请求的起步包</a
+          >，解压后按<a href="https://github.com/lishibin/dsh-skill-delta#your-skill">配置说明</a
+          >指定目录。
+        </li>
+        <li>
+          在 DSH 里用
+          <code>/skill-delta plan</code>
+          看模型和请求数。起步包只有一条用例、一段候选指令，预计两次请求。
+        </li>
+        <li>
+          核对输入可外发后，再决定是否用
+          <code>/skill-delta run &lt;计划编号&gt;</code>
+          运行。它会将技能正文和用例输入发给配置的模型，可能计费。
+        </li>
+        <li>
+          用
+          <code>/skill-delta show checkout 1</code>
+          查看两版原文。准备修改原文件前，换几条新输入重复验证。
+        </li>
+      </ol>
+      <p>
+        你精简 Skill 时，最担心哪条要求悄悄失效？欢迎在
+        <a href="https://github.com/deepseek-ai/deepseek-harness/discussions/15878">DSH 社区原帖</a>
+        留下一条虚构输入和你希望它保留的细节。无需贴完整技能或对话。
+      </p>
+    </main>
+    <footer class="wrap">
+      <span>非官方 DeepSeek Harness 插件 · MIT</span><a href="./">打开交互演示 →</a>
+    </footer>
+  </body>
+</html>

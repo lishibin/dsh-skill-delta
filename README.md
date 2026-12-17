@@ -2,7 +2,7 @@
 
 **删掉 SKILL.md 里的某一段，哪些用例会变差？** Skill Delta 是一个非官方的 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件，供技能作者在改写、精简或更换模型时做对照实验。
 
-**[打开交互演示](https://lishibin.github.io/dsh-skill-delta/)** · [English](README.en.md) · [下载离线报告](https://github.com/lishibin/dsh-skill-delta/releases/download/v0.1.0/demo.html) · [实测数据](results/flash-1214.json) · [MIT](LICENSE)
+**[打开交互演示](https://lishibin.github.io/dsh-skill-delta/)** · [English](README.en.md) · [下载离线报告](https://github.com/lishibin/dsh-skill-delta/releases/download/v0.1.0/demo.html) · [实验复盘](https://lishibin.github.io/dsh-skill-delta/field-notes.html) · [实测数据](results/flash-1214.json) · [MIT](LICENSE)
 
 从 40% 到 46%，模型会主动写出“提升了 6 个百分点”吗？在这次周报实测中，移除「指标口径」后，模型保留了两个百分比，漏掉了差值。[看两版原文](https://lishibin.github.io/dsh-skill-delta/#s1-conversion)，也可以切换到[丢失的【待认领】标记](https://lishibin.github.io/dsh-skill-delta/#s3-checkout)或[没测到的语气](https://lishibin.github.io/dsh-skill-delta/#s2-checkout)。网页回放 16 条已保存的回答，无需安装或调用模型。
 
