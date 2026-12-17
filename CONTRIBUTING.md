@@ -15,6 +15,14 @@ node scripts/build-demo.mjs --check
 
 The command implementation lives in `index.mjs`. Experiment validation, request generation and local scoring live in `src/`. The browser client subscribes to the DSH command settlement event. Its sidebar displays an isolated copy of the public example. Edit `web/client-entry.js`, `web/report.html`, `web/report.js` or the shared `src/text.mjs`, then run `node scripts/build-demo.mjs` and commit the regenerated `client.js` and `demo.html` together.
 
+## Public replay
+
+GitHub Pages serves `docs/` from `main`. Run `node scripts/build-site.mjs` after changing the public capture or the two-file starter in the Chinese README. The build uses Info-ZIP's `zip` command. Verify the recorded answers and the extracted starter with `node scripts/build-site.mjs --check` (requires `unzip`). Never include private prompts, outputs or account data. The replay uses local static files and requires no API key.
+
+For a browser check, serve `docs/` locally. Compare the Chinese and English views, try `#s1-conversion`, `#s2-checkout` and `#s3-checkout`, then copy a link and reopen it. Check the original texts against `results/flash-1214.json`. English translations are reading aids. Grading uses only the original Chinese answers.
+
+## DSH Web
+
 To preview a local checkout, install it into a disposable Web profile. The commands below are for a POSIX shell.
 
 ```sh

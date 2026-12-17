@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Skill Delta · 删掉一段 SKILL.md，回答会变吗？</title>
+    <meta
+      name="description"
+      content="对照 16 条 DeepSeek 实测回答，看看删掉一段 SKILL.md 后，模型还会不会算出 6 个百分点。无需安装或调用模型。"
+    />
+    <meta property="og:title" content="删掉一段 SKILL.md，回答会变吗？ · Skill Delta" />
+    <meta
+      property="og:description"
+      content="同一条周报，两版指令。切换段落查看 DeepSeek 的 16 条实测回答。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lishibin.github.io/dsh-skill-delta/" />
+    <meta property="og:image" content="https://lishibin.github.io/dsh-skill-delta/share.png" />
+    <meta property="og:image:alt" content="完整版写出了 6 个百分点，移除指标口径后漏掉了差值。" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="sample.js"></script>
+    <script defer src="compare.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand"><img src="icon.png" alt="" width="32" height="32" />Skill Delta</div>
+        <span class="byline" data-en="Unofficial DSH plugin">非官方 DSH 插件</span>
+        <nav>
+          <a id="language" href="?lang=en" lang="en">English</a>
+          <a class="repo" href="https://github.com/lishibin/dsh-skill-delta"
+            >GitHub<span aria-hidden="true">↗</span></a
+          >
+          <a class="primary" href="#install" data-en="Install">安装插件</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <h1 data-en="What changes when you cut a section?">删掉一段 SKILL.md，回答会变吗？</h1>
+          <p
+            data-en="Compare recorded DeepSeek answers with English translations. No installation or API calls."
+          >
+            选一段周报规则，对照 DeepSeek 的两次回答。回放实测记录，无需安装或调用模型。
+          </p>
+        </div>
+        <button type="button" id="share" class="secondary">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M9 15l6-6m-4-2 2-2a4.25 4.25 0 1 1 6 6l-2 2m-4 4-2 2a4.25 4.25 0 1 1-6-6l2-2" />
+          </svg>
+          <span data-en="Copy link">复制对照链接</span>
+        </button>
+      </section>
+      <p id="notice" role="status"></p>
+      <input id="manual" aria-label="URL" hidden readonly />
+      <noscript
+        ><p>
+          请开启 JavaScript 查看交互报告，或直接查看 <a href="panel.png">DSH 截图</a> 和
+          <a href="https://github.com/lishibin/dsh-skill-delta/blob/v0.1.0/results/flash-1214.json"
+            >原始记录</a
+          >。
+        </p></noscript
+      >
+      <section class="experiment" aria-label="SKILL.md">
+        <aside>
+          <h2 data-en="Omit one section">选择要移除的段落</h2>
+          <div id="sections" role="group" aria-label="SKILL.md"></div>
+          <div class="source">
+            <a
+              href="https://github.com/lishibin/dsh-skill-delta/blob/v0.1.0/example/SKILL.md"
+              data-en="Read the full SKILL.md ↗"
+              >查看完整 SKILL.md ↗</a
+            >
+          </div>
+        </aside>
+        <div class="detail">
+          <div class="rule">
+            <div class="rule-heading">
+              <h2 id="title"></h2>
+              <span id="change"></span>
+            </div>
+            <p id="rule"></p>
+          </div>
+          <div class="selector">
+            <h2 id="which" data-en="Case">测试用例</h2>
+            <div id="cases" role="group" aria-labelledby="which"></div>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <p class="input">
+              <span data-en="Input">输入</span><strong id="input" lang="zh-CN"></strong>
+            </p>
+            <div class="pair" id="answers"></div>
+            <p id="note"></p>
+          </div>
+          <details>
+            <summary data-en="How was this case scored?">这条用例怎么评分？</summary>
+            <p id="checks"></p>
+            <p
+              data-en="These are literal text checks on the Chinese answers. They do not measure tone or overall quality."
+            >
+              只检查指定的文字和数字，不能评价语气或整体质量。
+            </p>
+          </details>
+        </div>
+      </section>
+      <div class="provenance">
+        <p>
+          <b>DeepSeek-V4.1-Flash High</b> · 2026-12-16 ·
+          <span data-en="4 synthetic inputs × 4 versions × 1 round · 3,503 tokens"
+            >4 条合成输入 × 4 个版本 × 1 轮 · 3,503 tokens</span
+          >
+        </p>
+        <a
+          href="https://github.com/lishibin/dsh-skill-delta/blob/v0.1.0/results/flash-1214.json"
+          data-en="All 16 answers ↗"
+          >16 条原始记录 ↗</a
+        >
+      </div>
+      <section id="install">
+        <h2 data-en="Try it in DeepSeek Harness">在 DeepSeek Harness 里试试</h2>
+        <p
+          data-en="Install in your DSH Web profile, restart it, then open Skill Delta in the sidebar. You can also run /skill-delta sample to replay these results for free."
+        >
+          在终端安装到 DSH Web，重启对应的 profile 后打开侧栏的 Skill Delta。也可以用 /skill-delta
+          sample 免费回放这组记录。
+        </p>
+        <div class="command">
+          <code id="command">dsh plugin --profile web add github:lishibin/dsh-skill-delta#v0.1.0</code>
+          <button type="button" id="copy" class="secondary" data-en="Copy">复制命令</button>
+        </div>
+        <p id="copyStatus" role="status"></p>
+        <h3 data-en="Test one rule with two requests">用两次请求测一条规则</h3>
+        <p
+          data-en="Unzip the starter and follow the setup guide to point DSH at that directory. Use /skill-delta plan to check the model and budget. Confirming run sends your skill text and input to the selected model and may incur charges."
+        >
+          解压起步包，按配置说明把测试目录指向解压后的文件夹。用 /skill-delta plan 核对模型与预算。确认
+          run 后会把技能正文和用例输入发给所选模型，可能产生费用。
+        </p>
+        <div class="actions">
+          <a
+            class="primary"
+            href="starter.zip"
+            download="skill-delta-starter.zip"
+            data-en="Download starter .zip"
+            >下载起步包 .zip</a
+          >
+          <a
+            id="setup"
+            href="https://github.com/lishibin/dsh-skill-delta#your-skill"
+            data-en="Setup guide ↗"
+            >配置说明 ↗</a
+          >
+          <a
+            href="https://github.com/lishibin/dsh-skill-delta/issues/new?template=trial.yml"
+            id="feedback"
+            data-en="Share a redacted case ↗"
+            >反馈脱敏用例 ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span data-en="Unofficial DSH plugin · MIT">非官方 DSH 插件 · MIT</span>
+      <a
+        href="https://github.com/deepseek-ai/deepseek-harness/discussions/15878"
+        data-en="DSH discussion ↗"
+        >DSH 社区讨论 ↗</a
+      >
+    </footer>
+  </body>
+</html>

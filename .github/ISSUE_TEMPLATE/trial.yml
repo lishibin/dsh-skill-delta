@@ -1,0 +1,31 @@
+name: 试用反馈 / Trial feedback
+description: 分享一个脱敏用例或上手时遇到的困难。 Share a redacted case or a setup problem.
+title: '[Trial] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开讨论。请勿粘贴密钥、内部文件、客户信息或原始对话。可以用编造的例子代替。
+        This is public. Please use synthetic examples and leave out credentials, private files and conversations.
+  - type: dropdown
+    id: step
+    attributes:
+      label: 试到哪一步？ / What did you try?
+      options:
+        - 网页回放 / Browser replay
+        - 安装或样例 / Installation or sample
+        - 配置用例或预览计划 / Cases or plan
+        - 自己的技能对照 / Live comparison
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: 哪条规则值得测，或者在哪一步卡住了？ / What did you want to test or where did you get stuck?
+      description: 预期和实际有什么不同？文字检查能发现吗？ What did you expect and what happened?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DSH 版本与平台（可选） / DSH version and platform (optional)

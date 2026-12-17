@@ -1,5 +1,8 @@
 * text=auto eol=lf
 *.png binary
+*.gif binary
+*.zip binary
+docs/sample.js linguist-generated=true
 *.tgz binary
 client.js linguist-generated=true
 demo.html linguist-generated=true
