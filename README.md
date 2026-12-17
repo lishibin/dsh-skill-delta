@@ -20,13 +20,15 @@ dsh plugin --profile web add github:lishibin/dsh-skill-delta#v0.1.0
 
 重启该 profile 并刷新浏览器。插件使用原生 JavaScript，没有第三方运行时依赖，不需要构建或安装脚本。已在 macOS 的 DSH `0.2.2-rc.5` 和 `0.3.0-rc.3` Web 环境验证。
 
-**从界面安装**　如果启用了“自定义插件索引”，在「插件 → 发现 → 添加索引源」粘贴下面的地址，再选择 Skill Delta。这是本项目维护的单插件索引，版本固定到 Git 提交。请先核对来源。
+**从界面安装**　已添加 [DSH Open 开放插件市场](https://dshopen.org/zh/plugins/dsh-skill-delta/) 的用户可在「插件 → 发现」搜索 `dsh-skill-delta`。该社区市场提供 v0.1.0 的静态审查记录。
+
+如果只想添加本插件的索引，启用“自定义插件索引”后，在「插件 → 发现 → 添加索引源」粘贴下面的地址，再选择 Skill Delta。这是本项目维护的单插件索引，版本固定到 Git 提交。请先核对来源。
 
 ```text
 https://raw.githubusercontent.com/lishibin/dsh-skill-delta/main/market.json
 ```
 
-**从本地包安装**　从 [GitHub Releases](https://github.com/lishibin/dsh-skill-delta/releases/tag/v0.1.0) 下载 `.tgz` 及校验文件。进入下载目录后运行 `dsh plugin --profile web add ./dsh-skill-delta-0.1.0.tgz`。上面三种方法任选一种即可。
+**从本地包安装**　从 [GitHub Releases](https://github.com/lishibin/dsh-skill-delta/releases/tag/v0.1.0) 下载 `.tgz` 及校验文件。进入下载目录后运行 `dsh plugin --profile web add ./dsh-skill-delta-0.1.0.tgz`。任选一种安装方式即可。
 
 ## 先体验，不用模型额度
 

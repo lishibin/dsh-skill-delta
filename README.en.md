@@ -20,6 +20,8 @@ Use the same profile and `DSH_HOME` as your Web app, restart the profile and ref
 dsh plugin --profile web add github:lishibin/dsh-skill-delta#v0.1.0
 ```
 
+If you already use the [DSH Open community market](https://dshopen.org/plugins/dsh-skill-delta/), search for `dsh-skill-delta` in plugin discovery. The listing includes the market's static review of v0.1.0.
+
 Alternatively, install a local [release archive](https://github.com/lishibin/dsh-skill-delta/releases/tag/v0.1.0) using `dsh plugin --profile web add ./dsh-skill-delta-0.1.0.tgz`. DSH versions with custom plugin discovery can also use [the project's single-plugin index](https://raw.githubusercontent.com/lishibin/dsh-skill-delta/main/market.json) which pins an exact commit. Check the source before installing. Tested in DSH Web 0.2.2-rc.5 and 0.3.0-rc.3 on macOS.
 
 ## Try it offline
