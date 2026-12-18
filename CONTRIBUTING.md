@@ -19,6 +19,8 @@ The command implementation lives in `index.mjs`. Experiment validation, request 
 
 GitHub Pages serves `docs/` from `main`. Run `node scripts/build-site.mjs` after changing the public capture or the two-file starter in the Chinese README. The build uses Info-ZIP's `zip` command. Verify the recorded answers and the extracted starter with `node scripts/build-site.mjs --check` (requires `unzip`). Never include private prompts, outputs or account data. The replay uses local static files and requires no API key.
 
+Run `node scripts/replay-grader.mjs` to reproduce the offline comparison in the [case study](https://lishibin.github.io/dsh-skill-delta/field-notes.html#regrade). It verifies the original recording, drops the owner tag requirement and reports which of the same 16 answers now pass.
+
 For a browser check, serve `docs/` locally. Compare the Chinese and English views, try `#s1-conversion`, `#s2-checkout` and `#s3-checkout`, then copy a link and reopen it. Check the original texts against `results/flash-1214.json`. English translations are reading aids. Grading uses only the original Chinese answers.
 
 ## DSH Web

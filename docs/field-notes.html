@@ -77,6 +77,21 @@
       <p class="links">
         <a href="./#s3-checkout">对照付款页记录</a><a href="./#s3-export">查看另一条缺负责人的记录</a>
       </p>
+      <h2 id="regrade">回答一字没变，怎么多过了两条？</h2>
+      <p>
+        12 月 18 日，我把保存的 16
+        条回答重新打了一次分。只对“付款页”和“导出超时”这两条用例取消了“必须出现【待认领】”的要求。其他检查和用例标注都保留。
+      </p>
+      <p>
+        完整版依然是 4/4，去掉标记指令的版本从 2/4 变成了
+        4/4。两条用例仍然标注为检查这段指令，却已经查不出标记缺失。比较两份报告时，除了看测了哪些用例，还要问每条用例具体查了什么。
+      </p>
+      <p class="source-note">
+        在当前源码目录用 Node.js 22 或更新版本运行
+        <a href="https://github.com/lishibin/dsh-skill-delta/blob/main/scripts/replay-grader.mjs"
+          ><code>node scripts/replay-grader.mjs</code></a
+        >，可离线复核两套评分。下面的表格沿用原始评分规则。
+      </p>
       <h2>为什么 4/4 也可能漏测？</h2>
       <p>
         这次用
