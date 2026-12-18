@@ -66,6 +66,7 @@ if (english) {
   document.querySelectorAll('[data-en]').forEach((e) => (e.textContent = e.dataset.en))
   byId('language').textContent = '中文'
   byId('language').lang = 'zh-CN'
+  byId('market').href = 'https://dshopen.org/plugins/dsh-skill-delta/'
   byId('setup').href =
     'https://github.com/lishibin/dsh-skill-delta/blob/main/README.en.md#use-your-own-skill'
 }
